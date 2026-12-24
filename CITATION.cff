@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Patina or its data, please cite it as below."
+title: "Patina: an atlas of platinum flows through Switzerland"
+type: dataset
+authors:
+  - family-names: Cheng
+    given-names: Klara
+    affiliation: "University of St. Gallen (HSG)"
+version: 1.0.0
+date-released: 2026-12-31
+license: CC-BY-4.0
+repository-code: "https://github.com/c-klara/patina"
+url: "https://c-klara.github.io/patina/"
+keywords: [platinum, precious metals, commodity trade, Switzerland, China, customs statistics]
+abstract: >-
+  An interactive atlas and data set of monthly platinum trade flows between producing countries, Switzerland and
+  Asia, built on Swiss and Chinese customs statistics, with gold as a benchmark.

@@ -1,0 +1,8 @@
+{
+  "title": "Patina: an atlas of platinum flows through Switzerland",
+  "upload_type": "dataset",
+  "creators": [{ "name": "Cheng, Klara", "affiliation": "University of St. Gallen (HSG)" }],
+  "description": "An interactive atlas and data set of monthly platinum trade flows between producing countries, Switzerland and Asia, built on Swiss and Chinese customs statistics, with gold as a benchmark.",
+  "license": "CC-BY-4.0",
+  "keywords": ["platinum", "precious metals", "commodity trade", "Switzerland", "China", "customs statistics"]
+}

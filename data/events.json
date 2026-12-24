@@ -1,0 +1,98 @@
+[
+ {
+  "date": "2022-04-08",
+  "metal": "both",
+  "title": "London/Zurich market suspends two Russian PGM refiners",
+  "detail": "LPPM removes Krastsvetmet and Prioksky from its platinum and palladium Good Delivery lists; newly refined Russian metal is no longer accepted into the London/Zurich market.",
+  "source": "LPPM",
+  "url": "https://www.lppm.com/news/lppm-good-delivery-platinum-and-palladium-update_830.html",
+  "cat": "Sanctions and market access",
+  "jur": "London/Zurich market (LPPM)",
+  "status": "Suspension in effect",
+  "corridor": "Russia → Switzerland"
+ },
+ {
+  "date": "2025-11-01",
+  "metal": "platinum",
+  "title": "China ends VAT exemption on platinum imports",
+  "detail": "Imports via the state-approved channel lose their 13% VAT exemption, ending a regime in place since 2003.",
+  "source": "WPIC",
+  "url": "https://platinuminvestment.com/investment-research/perspectives/the-removal-of-vat-exemptions-on-platinum-imports-will-increase-the-cost-of-platinum-in-china",
+  "cat": "Tax",
+  "jur": "China",
+  "status": "In effect",
+  "corridor": "All origins → China"
+ },
+ {
+  "date": "2025-11-27",
+  "metal": "both",
+  "title": "Guangzhou Futures Exchange launches platinum and palladium futures",
+  "detail": "China gains its first two-way platinum and palladium futures market, with hedging access for domestic industry.",
+  "source": "Engineering News",
+  "url": "https://www.engineeringnews.co.za/article/chinas-platinum-futures-exchange-debut-seen-as-major-boost-for-south-africas-pgms-2025-11-26",
+  "cat": "Market structure",
+  "jur": "China",
+  "status": "Trading",
+  "corridor": "China (price discovery)"
+ },
+ {
+  "date": "2025-12-22",
+  "metal": "platinum",
+  "title": "Metalor's Suzhou refinery joins the LPPM platinum Good Delivery list",
+  "detail": "A Chinese plant of the Swiss refiner Metalor becomes accredited to deliver platinum into the London/Zurich market.",
+  "source": "LPPM",
+  "url": "https://www.lppm.com/news/lppm-good-delivery-platinum-and-palladium-update_830.htm",
+  "cat": "Standards",
+  "jur": "London/Zurich market (LPPM)",
+  "status": "Accredited",
+  "corridor": "China → global market"
+ },
+ {
+  "date": "2026-04-28",
+  "metal": "palladium",
+  "title": "US sets anti-dumping duty of 132.83% on Russian palladium",
+  "detail": "Final Commerce determination; duties would apply only if the trade commission found injury to US industry.",
+  "source": "US ITA",
+  "url": "https://www.trade.gov/final-determination-ad-investigation-unwrought-palladium-russian-federation",
+  "cat": "Tariffs and duties",
+  "jur": "United States",
+  "status": "Superseded by the 29 May finding",
+  "corridor": "Russia → United States"
+ },
+ {
+  "date": "2026-05-29",
+  "metal": "palladium",
+  "title": "US trade commission finds no injury; duties not imposed",
+  "detail": "The USITC determines that Russian palladium imports do not injure US industry, so no new duties take effect.",
+  "source": "USITC",
+  "url": "https://www.usitc.gov/press_room/news_release/2026/er0529_68662.htm",
+  "cat": "Tariffs and duties",
+  "jur": "United States",
+  "status": "Duties not imposed",
+  "corridor": "Russia → United States"
+ },
+ {
+  "date": "2026-09-28",
+  "metal": "both",
+  "title": "Guangzhou opens PGM futures to foreign institutions",
+  "detail": "Qualified foreign institutional investors gain access to Guangzhou platinum and palladium futures and options.",
+  "source": "Engineering News",
+  "url": "https://www.engineeringnews.co.za/topic/shanghai-gold-exchange",
+  "cat": "Market access",
+  "jur": "China",
+  "status": "In effect",
+  "corridor": "Foreign institutions → China"
+ },
+ {
+  "date": "2026-10-30",
+  "metal": "both",
+  "title": "Switzerland and China sign upgraded free trade agreement",
+  "detail": "Protocol upgrading the 2014 FTA is signed in Beijing; domestic approval procedures follow.",
+  "source": "CGTN",
+  "url": "https://news.cgtn.com/news/2026-10-30/Chinese-Swiss-presidents-attend-cooperation-document-signing-ceremony-1RFd2N8pC3m/p.html",
+  "cat": "Trade agreements",
+  "jur": "Switzerland and China",
+  "status": "Signed; ratification pending",
+  "corridor": "Switzerland → China"
+ }
+]

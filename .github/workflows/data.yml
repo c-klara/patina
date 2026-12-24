@@ -1,0 +1,46 @@
+name: Rebuild data
+
+# Run by hand after committing new raw customs files to data/raw/ (see README, "Updating the data").
+# It rebuilds the processed table, the site's data file and the images, and opens a pull request to review.
+
+on:
+  workflow_dispatch:
+    inputs:
+      swiss:
+        description: Swiss-Impex file in data/raw/
+        default: data/raw/swiss_impex.csv
+      china:
+        description: China Customs file in data/raw/ (leave empty to skip)
+        default: data/raw/china_customs.csv
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt playwright && python -m playwright install --with-deps chromium
+      - name: Processed table
+        run: |
+          ARGS="--swiss ${{ inputs.swiss }}"
+          if [ -n "${{ inputs.china }}" ] && [ -f "${{ inputs.china }}" ]; then ARGS="$ARGS --china ${{ inputs.china }}"; fi
+          python -m src.etl $ARGS
+      - run: python -m src.export_web
+      - run: pytest -q
+      - name: Screenshots and link-preview image
+        run: |
+          python -m http.server 8611 --directory web &
+          sleep 2
+          python tools/build_media.py http://localhost:8611/
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: data-update
+          title: "Data update"
+          commit-message: "Rebuild data from raw customs files"
+          body: "Rebuilt processed data, web/data.js, screenshots and og.png. Check the figures on the preview before merging."

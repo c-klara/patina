@@ -1,0 +1,19 @@
+[project]
+name = "patina"
+version = "1.0.0"
+description = "An atlas of platinum flows through Switzerland, built on official customs data."
+authors = [{ name = "Klara Cheng" }]
+requires-python = ">=3.10"
+license = { text = "MIT (code); CC BY 4.0 (text, figures and processed data)" }
+
+[tool.ruff]
+line-length = 240
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E731"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

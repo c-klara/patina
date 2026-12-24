@@ -1,0 +1,7 @@
+# Pipeline (src/) — enough to rebuild the site's data
+pandas>=2.2
+numpy>=1.26
+# Analyst view (analyst/app.py), optional
+streamlit>=1.40
+pydeck>=0.9
+plotly>=5.20
