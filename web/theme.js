@@ -77,6 +77,7 @@ window.CORRIDORS_THEME = {
     autoRotateDegPerSec: 1.6,             // globe view only; 0 to switch off
     dotSpacingPx: 4.2,                    // the dotted world: distance between dots on screen
     flowSpeed: 5,                         // 1 (calm) to 10 (brisk)
+    flowMotion: true,                     // a faint light travelling along each flow curve; false for still curves
     flowDensity: 9,                       // 1 (sparse) to 10 (dense)
     labelDensity: 5,                      // 1 (key hubs only) to 5 (every partner)
     branchLength: 26,                     // longest monthly branch, in pixels (shown on hover)

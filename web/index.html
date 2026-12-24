@@ -287,8 +287,8 @@
   <div class="scrim"></div>
   <div class="tools">
     <button id="searchBtn" title="Search"><svg viewBox="0 0 16 16" style="width:14px;height:14px"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 L15 15" stroke="currentColor" stroke-width="1.5"/></svg></button>
-    <button class="on" data-layer="swiss"><svg><line x1="0" y1="3" x2="22" y2="3" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 4"/></svg><span data-zh="经由瑞士">Via Switzerland</span></button>
-    <button class="on" data-layer="direct"><svg><line x1="0" y1="3" x2="22" y2="3" stroke="var(--direct)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 4"/></svg><span data-zh="直达中国">Direct to China</span></button>
+    <button class="on" data-layer="swiss"><svg viewBox="0 0 22 6"><path d="M0 0.5 Q11 1.5 22 3 Q11 4.5 0 5.5 Z" fill="var(--accent)" opacity=".8"/></svg><span data-zh="经由瑞士">Via Switzerland</span></button>
+    <button class="on" data-layer="direct"><svg viewBox="0 0 22 6"><path d="M0 0.5 Q11 1.5 22 3 Q11 4.5 0 5.5 Z" fill="var(--direct)" opacity=".9"/></svg><span data-zh="直达中国">Direct to China</span></button>
     <button class="on" data-layer="sites"><svg viewBox="0 0 22 6"><path d="M3 0 L6 3 L3 6 L0 3Z" fill="var(--gold)"/><rect x="9" y="1" width="4" height="4" fill="currentColor"/><circle cx="19" cy="3" r="2.3" fill="none" stroke="var(--direct)"/></svg><span data-zh="地点">Places</span></button>
     <button id="styleBtn"></button>
   </div>
@@ -799,8 +799,8 @@ function loadRoutes() {
   routes = routesFor(S.mi); hubs = hubsFor(S.mi, routes);
   hubMax = d3.max(hubs.filter(h => h.iso !== "CHE"), h => d3.max(h.months)) || 1;
   const st = stats(S.mi);
-  $("totals").textContent = L(`${routes.length} corridors · ${mv(st.imT)} ${mu()} into Switzerland · ${mv(st.exT)} ${mu()} out · ${pct(st.via)} of China's imports via Switzerland · ribbon width ∝ mass`,
-    `${routes.length} 条通道 · 流入瑞士 ${mv(st.imT)} ${mu()} · 流出 ${mv(st.exT)} ${mu()} · 中国进口经由瑞士 ${pct(st.via)} · 带宽与重量成正比`);
+  $("totals").textContent = L(`${routes.length} corridors · ${mv(st.imT)} ${mu()} into Switzerland · ${mv(st.exT)} ${mu()} out · curves are sized by mass and taper towards the destination`,
+    `${routes.length} 条通道 · 流入瑞士 ${mv(st.imT)} ${mu()} · 流出 ${mv(st.exT)} ${mu()} · 曲线宽度与重量成正比，向目的地收窄`);
   $("month").textContent = fmtMi(S.mi);
   drawStrip(); drawMonitor(); updateChoro(); scheduleBase(120);
 }
@@ -828,10 +828,12 @@ function routeSegs(r, R, wpx) {
     seg.push([q[0], q[1], f]);
   }
   if (seg.length > 1) segs.push(seg);
-  if (r.pair) for (const s of segs) {
-    const o = s.map((q, i) => { const a = s[Math.max(0, i - 1)], b = s[Math.min(s.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, k = (wpx / 2 + 1.4) * Math.sin(Math.PI * q[2]);
-      return [q[0] - dy / l * k, q[1] + dx / l * k, q[2]]; });
-    s.splice(0, s.length, ...o);
+  // bow each curve to the left of its direction of travel: two-way pairs part naturally
+  for (const sg of segs) {
+    const A = sg[0], B = sg[sg.length - 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]), bow = Math.min(.2 * L, 140 * (R.ui || 1));
+    const o2 = sg.map((q, i) => { const a = sg[Math.max(0, i - 1)], b = sg[Math.min(sg.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, k = bow * Math.sin(Math.PI * (i / (sg.length - 1)));
+      return [q[0] + dy / l * k, q[1] - dx / l * k, q[2]]; });
+    sg.splice(0, sg.length, ...o2);
   }
   return segs;
 }
@@ -859,21 +861,37 @@ function renderScene(x, R, t, o) {
   // dotted style: precise borders fade in as you zoom
   if (S.mapStyle !== "countries" && !o.layer && R.k > 2) drawCountries(x, R, { border: Math.min(1, (R.k - 2) / 2) * (dark ? .3 : .35), cull: o.cull, ui });
   const dim = r => o.focus && r.o !== o.focus && r.d !== o.focus, fa = o.flowA ?? 1, zk = Math.min(1.8, Math.max(1, Math.sqrt(R.k)));
-  // ribbons: a soft band for each corridor, with metal flowing along it
-  x.lineCap = "round"; x.lineJoin = "round";
+  // tapered flow curves: wide where the metal leaves, narrowing to a point where it arrives
+  const wedge = (sg, w0, w1, f0, f1) => {
+    const n = sg.length - 1, L = [], Rt = [];
+    for (let i = 0; i <= n; i++) {
+      const g = i / n; if (g < f0 - 1e-6 || g > f1 + 1e-6) continue;
+      const a = sg[Math.max(0, i - 1)], b = sg[Math.min(n, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, hw = (w0 + (w1 - w0) * g) / 2;
+      L.push([sg[i][0] - dy / l * hw, sg[i][1] + dx / l * hw]); Rt.push([sg[i][0] + dy / l * hw, sg[i][1] - dx / l * hw]);
+    }
+    if (L.length < 2) return; x.beginPath(); x.moveTo(L[0][0], L[0][1]); for (const q of L.slice(1)) x.lineTo(q[0], q[1]);
+    for (const q of Rt.reverse()) x.lineTo(q[0], q[1]); x.closePath(); x.fill();
+  };
   for (const r of o.rs) {
     if (!S.layers[r.kind]) continue;
-    const col = r.kind === "direct" ? C.direct : C.accent, wpx = (1.1 + 7.5 * Math.sqrt(r.share)) * zk * ui, a = (dim(r) ? .14 : 1) * fa, hot = o.hover && o.hover === r;
-    const segs = routeSegs(r, R, wpx); if (o.interactive) r.segs = segs; if (!segs.length) continue;
-    x.setLineDash([]); x.lineWidth = wpx; x.strokeStyle = rgba(col, (dark ? .17 : .2) * a * (hot ? 1.9 : 1)); strokeSegs(x, segs);
-    x.lineWidth = Math.max(.7 * ui, wpx * .22); x.strokeStyle = rgba(col, (dark ? .5 : .6) * a); strokeSegs(x, segs);
-    x.globalCompositeOperation = dark ? "lighter" : "source-over";
-    const dash = (5 + 9 * r.share) * ui * zk, gap = FLOW.gap * 2.4 * ui * zk;
-    x.setLineDash([dash, gap]); x.lineDashOffset = -((t * FLOW.speed * ui * zk) + r.seed * 60);
-    x.lineWidth = Math.max(1 * ui, wpx * .42); x.strokeStyle = rgba(col, (dark ? .75 : .8) * a); strokeSegs(x, segs);
-    x.globalCompositeOperation = "source-over";
+    const col = r.kind === "direct" ? C.direct : C.accent, a = (dim(r) ? .12 : 1) * fa, hot = o.hover && o.hover === r;
+    const w0 = (1.6 + 11 * Math.sqrt(r.share)) * zk * ui, w1 = Math.max(.6 * ui, w0 * .08);
+    const segs = routeSegs(r, R, w0); if (o.interactive) r.segs = segs; if (!segs.length) continue;
+    for (const sg of segs) {
+      const A = sg[0], B = sg[sg.length - 1], fA = A[2], fB = B[2], grad = x.createLinearGradient(A[0], A[1], B[0], B[1]);
+      const a0 = (dark ? .62 : .58) * a * (hot ? 1.35 : 1), a1 = (dark ? .2 : .25) * a * (hot ? 1.6 : 1);
+      grad.addColorStop(0, rgba(col, Math.min(1, a0 + (a1 - a0) * fA))); grad.addColorStop(1, rgba(col, Math.min(1, a0 + (a1 - a0) * fB)));
+      x.fillStyle = grad; wedge(sg, w0 + (w1 - w0) * fA, w0 + (w1 - w0) * fB, 0, 1);
+      // a faint light travelling from source to destination
+      if (T.globe.flowMotion !== false && a > .5) {
+        const len = sg.reduce((s2, q, i) => i ? s2 + Math.hypot(q[0] - sg[i - 1][0], q[1] - sg[i - 1][1]) : 0, 0) || 1;
+        const pos = ((t * FLOW.speed * .8 * ui) / len + r.seed) % 1, half = Math.min(.12, 28 * ui / len);
+        x.globalCompositeOperation = dark ? "lighter" : "source-over"; x.fillStyle = rgba(col, (dark ? .28 : .22) * a);
+        const wa = w0 + (w1 - w0) * fA, wb = w0 + (w1 - w0) * fB; wedge(sg, wa, wb, Math.max(0, pos - half), Math.min(1, pos + half));
+        x.globalCompositeOperation = "source-over";
+      }
+    }
   }
-  x.setLineDash([]); x.lineDashOffset = 0;
   // hubs
   const placed = [], fs = 11 * ui;
   let nlab = 0;
@@ -1429,7 +1447,7 @@ function frameText(x, w, h, u, opt = {}) {
       x.fillStyle = C.muted; x.font = `400 ${1.5 * u}px ${FONT}`; x.fillText(l, X, opt.statsY + 3 * u);
       x.fillStyle = C.ink; x.font = `300 ${4.6 * u}px ${FONT}`; x.fillText(v, X, opt.statsY + 8.6 * u); }); }
   x.fillStyle = C.muted; x.font = `400 ${1.45 * u}px ${FONT}`;
-  [L(`${metalName()} · ${S.win}-month window to ${fmtMi(S.mi)} · ribbon width proportional to mass`, `${metalName()} · 截至${fmtMi(S.mi)}的${S.win}个月窗口期 · 带宽与重量成正比`),
+  [L(`${metalName()} · ${S.win}-month window to ${fmtMi(S.mi)} · curve width proportional to mass`, `${metalName()} · 截至${fmtMi(S.mi)}的${S.win}个月窗口期 · 曲线宽度与重量成正比，向目的地收窄`),
    L(`Sources: FOCBS Swiss-Impex; General Administration of Customs of the PRC`, `来源：瑞士联邦海关与边境安全局 Swiss-Impex；中华人民共和国海关总署`), `${T.author}`]
     .forEach((l, i) => x.fillText(l, pad, h - (opt.footY || 9 * u) + i * 2.3 * u));
   if (D.demo) { x.fillStyle = C.neg; x.font = `500 ${1.45 * u}px ${FONT}`; x.textAlign = "right"; x.fillText(L("DEMONSTRATION DATA — NOT FOR PUBLICATION", "演示数据——不得发布"), w - pad, 12 * u); x.textAlign = "left"; }
