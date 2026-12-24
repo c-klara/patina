@@ -11,6 +11,8 @@ window.CORRIDORS_THEME = {
   tagline: "Precious-metal flows through Switzerland",
   edition: "Edition I",
   question: "Is platinum following gold east?",
+  subQuestion: "And does it still need Switzerland to get there?",
+  subQuestionChinese: "它是否仍需经由瑞士？",
   questionChinese: "铂金是否正在追随黄金东移？",   // used only when the site is switched to 中文
   dek: "A living atlas of how platinum travels from the mines of South Africa and Russia, through the vaults and refineries of Switzerland, to the buyers of Asia — drawn entirely from official monthly customs data.",
   dekChinese: "一部动态图集：铂金如何从南非和俄罗斯的矿山出发，经由瑞士的金库与精炼厂，流向亚洲买家——全部基于官方月度海关数据。",
@@ -58,13 +60,13 @@ window.CORRIDORS_THEME = {
   /* ---- Background modes ----------------------------------------------------
      The first one listed in `order` is the default.
      accent: Switzerland and highlights · direct: corridors that bypass Switzerland
-     gold: the gold benchmark · data: figures in the monitor · neg: falling values */
+     gold: the gold benchmark · data: platinum figures and the country shading (platinum silver) · neg: falling values */
   order: ["midnight", "navy", "ivory", "stone"],
   backgrounds: {
-    midnight: { label: "Midnight", bg: "#0F1114", ink: "#E4E1DA", muted: "#8C8A85", faint: "#2B2E33", sphere: "#14171B", accent: "#F2F5FA", direct: "#7E9CC4", gold: "#C9A866", data: "#E6A33E", neg: "#D9776B" },
-    navy:     { label: "Navy",     bg: "#0C1724", ink: "#ECE6DA", muted: "#8E98A6", faint: "#2C3A4B", sphere: "#101E2E", accent: "#F2F5FA", direct: "#7FA6CC", gold: "#C2A162", data: "#E6A33E", neg: "#D9776B" },
-    ivory:    { label: "Ivory",    bg: "#F2EEE6", ink: "#14202E", muted: "#66707C", faint: "#C9C3B8", sphere: "#F8F5EF", accent: "#1F2A38", direct: "#2F5578", gold: "#8F6F2A", data: "#9A5B00", neg: "#A8261D" },
-    stone:    { label: "Stone",    bg: "#DCD9D2", ink: "#16202B", muted: "#5E6670", faint: "#ABA79F", sphere: "#E5E2DC", accent: "#16202B", direct: "#2C4E6E", gold: "#866726", data: "#8A5200", neg: "#A8261D" }
+    midnight: { label: "Midnight", bg: "#0F1114", ink: "#E4E1DA", muted: "#8C8A85", faint: "#2B2E33", sphere: "#14171B", accent: "#F2F5FA", direct: "#7E9CC4", gold: "#C9A866", data: "#B4C1D1", neg: "#D9776B" },
+    navy:     { label: "Navy",     bg: "#0C1724", ink: "#ECE6DA", muted: "#8E98A6", faint: "#2C3A4B", sphere: "#101E2E", accent: "#F2F5FA", direct: "#7FA6CC", gold: "#C2A162", data: "#B4C1D1", neg: "#D9776B" },
+    ivory:    { label: "Ivory",    bg: "#F2EEE6", ink: "#14202E", muted: "#66707C", faint: "#C9C3B8", sphere: "#F8F5EF", accent: "#1F2A38", direct: "#2F5578", gold: "#8F6F2A", data: "#4A5B70", neg: "#A8261D" },
+    stone:    { label: "Stone",    bg: "#DCD9D2", ink: "#16202B", muted: "#5E6670", faint: "#ABA79F", sphere: "#E5E2DC", accent: "#16202B", direct: "#2C4E6E", gold: "#866726", data: "#44556A", neg: "#A8261D" }
   },
 
   /* ---- Map behaviour ------------------------------------------------------- */
