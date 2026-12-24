@@ -67,6 +67,35 @@
   ol.latest .dt { font: 13px var(--sans); color: var(--muted); } ol.latest .tt { font: 500 15.5px/1.4 var(--sans); margin-top: 3px; }
   .more { display: inline-block; margin-top: 16px; font: 500 13px var(--sans); color: var(--ink); text-underline-offset: 4px; text-decoration-color: var(--accent); }
   .bio { padding: 56px 0 72px; }
+  .ovhero { padding: 60px 0 44px; border-bottom: 1px solid var(--faint); }
+  .ovh { display: grid; grid-template-columns: 5fr 7fr; gap: 52px; align-items: center; }
+  .ovh h1 { font: var(--hw) 54px/1.04 var(--serif); letter-spacing: -.035em; margin: 16px 0 0; }
+  .ovh h1 em { font-style: normal; font-weight: 500; }
+  .answer { font: 300 20px/1.5 var(--sans); margin: 24px 0 14px; } .answer b { font-weight: 500; }
+  .answer .w { font-weight: 500; color: var(--accent); }
+  .ovh .lede { font: 300 14.5px/1.6 var(--sans); color: var(--muted); margin: 0 0 26px; max-width: 520px; }
+  .ovh .cta { display: inline-block; font: 500 14px var(--sans); text-decoration: none; padding: 13px 22px; background: var(--ink); color: var(--bg); }
+  .ovh .cta2 { margin-left: 18px; font: 500 14px var(--sans); color: var(--muted); text-underline-offset: 5px; }
+  .ovmap { position: relative; display: block; aspect-ratio: 1.75; border: 1px solid var(--faint); text-decoration: none; overflow: hidden; }
+  .ovmap canvas { width: 100%; height: 100%; display: block; }
+  .ovmap .cap { position: absolute; right: 12px; bottom: 9px; font: 500 12px var(--sans); color: var(--ink); background: color-mix(in srgb, var(--bg) 75%, transparent); padding: 3px 8px; }
+  .ovmap .cap2 { position: absolute; left: 12px; top: 9px; font: 11.5px var(--sans); color: var(--muted); }
+  .ovmap:hover .cap { color: var(--accent); }
+  .ovband { padding: 30px 0 46px; border-bottom: 1px solid var(--faint); }
+  .sig { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); margin-bottom: 30px; }
+  .sigc { padding: 14px 18px 16px 0; border-right: 1px solid var(--faint); margin-right: 18px; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; }
+  .sigc:last-child { border-right: 0; }
+  .sigc .l { font: 500 11.5px var(--sans); color: var(--muted); grid-column: 1 / 3; }
+  .sigc .v { font: 300 30px/1.15 var(--sans); margin-top: 6px; letter-spacing: -.01em; }
+  .sigc .v i { font-style: normal; font-size: 18px; margin-left: 6px; color: var(--muted); }
+  .sigc .d { font: 12.5px/1.5 var(--sans); color: var(--muted); grid-column: 1 / 3; margin-top: 4px; }
+  .sigc svg { align-self: end; }
+  .stat .sp { margin-top: 6px; height: 22px; }
+  .ovgrid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .scope { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+  .scope div { padding: 12px 16px 4px 0; border-right: 1px solid var(--faint); margin-right: 16px; font: 13px/1.55 var(--sans); color: var(--muted); }
+  .scope div:last-child { border-right: 0; } .scope b { display: block; font: 500 11.5px var(--sans); color: var(--ink); margin-bottom: 4px; }
+  @media (max-width: 980px) { .ovh, .ovgrid2 { grid-template-columns: 1fr; gap: 28px; } .ovh h1 { font-size: 38px; } .sig, .scope { grid-template-columns: 1fr; } .sigc { border-right: 0; border-bottom: 1px solid var(--faint); } }
   .biogrid { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: start; }
   .bio p { font: 300 20px/1.55 var(--sans); margin-top: 18px; max-width: 720px; }
   @media (max-width: 980px) { header.site { gap: 18px; padding: 0 16px; } .hero h1 { font-size: 40px; } .ovgrid, .biogrid { grid-template-columns: 1fr; gap: 36px; } ul.index a { grid-template-columns: 1fr; gap: 4px; } }
@@ -245,35 +274,42 @@
 
 <!-- ============ OVERVIEW ============ -->
 <div class="page" id="pg-overview">
-  <section class="hero"><div class="wrap">
-    <div class="kick" id="ovKick"></div>
-    <h1 id="ovQ"></h1>
-    <p class="lede" id="ovDek"></p>
+  <section class="ovhero"><div class="wrap ovh">
+    <div>
+      <div class="kick" id="ovKick"></div>
+      <h1 id="ovQ"></h1>
+      <p class="answer" id="ovAnswer"></p>
+      <p class="lede" id="ovDek"></p>
+      <a class="cta" href="#map" data-zh="打开地图">Open the map</a><a class="cta2" href="#analysis" data-zh="阅读分析">Read the analysis</a>
+    </div>
+    <a class="ovmap" href="#map" aria-label="Open the interactive map"><canvas id="ovMap"></canvas><span class="cap2" id="ovMapCap"></span><span class="cap" data-zh="打开交互地图 →">Open the interactive map →</span></a>
+  </div></section>
+
+  <section class="ovband"><div class="wrap">
+    <div class="sig" id="ovSignals"></div>
     <div class="stats">
-      <div class="stat"><div class="l" data-zh="瑞士对大中华区出口">Swiss exports to Greater China</div><div class="v" id="o1"></div><div class="d" id="o1d"></div></div>
-      <div class="stat"><div class="l" data-zh="瑞士出口中流向亚洲的比例">Share of Swiss exports going to Asia</div><div class="v" id="o2"></div><div class="d" id="o2d"></div></div>
-      <div class="stat"><div class="l" data-zh="瑞士自南非进口">Swiss imports from South Africa</div><div class="v" id="o3"></div><div class="d" id="o3d"></div></div>
-      <div class="stat"><div class="l" data-zh="中国进口中经由瑞士的比例">China's imports routed via Switzerland</div><div class="v" id="o4"></div><div class="d" id="o4d"></div></div>
+      <div class="stat"><div class="l" data-zh="瑞士对大中华区出口">Swiss exports to Greater China</div><div class="v" id="o1"></div><div class="d" id="o1d"></div><div class="sp" id="o1s"></div></div>
+      <div class="stat"><div class="l" data-zh="瑞士出口中流向亚洲的比例">Share of Swiss exports going to Asia</div><div class="v" id="o2"></div><div class="d" id="o2d"></div><div class="sp" id="o2s"></div></div>
+      <div class="stat"><div class="l" data-zh="瑞士自南非进口">Swiss imports from South Africa</div><div class="v" id="o3"></div><div class="d" id="o3d"></div><div class="sp" id="o3s"></div></div>
+      <div class="stat"><div class="l" data-zh="中国进口中经由瑞士的比例">China's imports routed via Switzerland</div><div class="v" id="o4"></div><div class="d" id="o4d"></div><div class="sp" id="o4s"></div></div>
     </div>
-    <a class="cta" href="#map" data-zh="打开地图">Open the map</a><a class="cta2" href="#analysis" data-zh="阅读分析">Read the analysis</a>
   </div></section>
+
+  <section class="ov"><div class="wrap ovgrid2">
+    <div><h3 data-zh="铂金对比黄金 · 瑞士出口中流向亚洲的比例，12个月滚动">Platinum against gold · share of Swiss exports going to Asia, 12-month rolling</h3><svg class="chart" id="ovEast" viewBox="0 0 600 230"></svg></div>
+    <div><h3 id="ovRouteT"></h3><svg class="chart" id="ovRoute" viewBox="0 0 600 230"></svg></div>
+  </div></section>
+
   <section class="ov"><div class="wrap ovgrid">
-    <div>
-      <h3 data-zh="本期内容">In this edition</h3>
-      <ul class="index">
-        <li><a href="#map"><b data-zh="地图">Map</b><span data-zh="铂金经由瑞士的每一条贸易通道，按月呈现，并标注矿山、精炼厂、交易所、金库与贸易商。">Every platinum corridor through Switzerland, month by month, with mines, refiners, exchanges, vaults and trading houses.</span></a></li>
-        <li><a href="#countries"><b data-zh="国家与地区">Countries</b><span data-zh="每个贸易伙伴的概况：规模、排名、变化与历史。">Profiles of each trading partner: volumes, rank, change and history.</span></a></li>
-        <li><a href="#analysis"><b data-zh="分析">Analysis</b><span data-zh="核心问题、流向桑基图、镜像核对、集中度、季节性与时期对比。">The guiding question, the flow diagram, the mirror check, concentration, seasonality and a comparison of any two periods.</span></a></li>
-        <li><a href="#events"><b data-zh="事件">Events</b><span data-zh="政策与制裁追踪，以及可能影响流向的市场事件。">A policy and sanctions watch, and market events set against the flows they might affect.</span></a></li>
-        <li><a href="#data"><b data-zh="数据">Data</b><span data-zh="本站全部数据序列，可下载与引用；另可导出图片、视频与 PDF 简报。">Every series behind the site, ready to download and cite, with exports to images, video and a PDF brief.</span></a></li>
-      </ul>
-    </div>
-    <div>
-      <h3 data-zh="最新事件">Latest events</h3>
-      <ol class="latest" id="ovEvents"></ol>
-      <a class="more" href="#events" data-zh="全部事件">All events</a>
-    </div>
+    <div><h3 id="ovMoversT"></h3><table class="t" id="ovMovers" style="margin-top:6px"></table></div>
+    <div><h3 data-zh="最新事件">Latest events</h3><ol class="latest" id="ovEvents"></ol><a class="more" href="#events" data-zh="政策与制裁追踪">Policy and sanctions watch</a></div>
   </div></section>
+
+  <section class="ov"><div class="wrap">
+    <h3 data-zh="Patina 测量什么" style="font:500 13px var(--sans);color:var(--muted);padding-bottom:12px">What Patina measures</h3>
+    <div class="scope" id="ovScope"></div>
+  </div></section>
+
   <section class="bio"><div class="wrap biogrid">
     <div><h3 data-zh="作者">About the author</h3><p id="bioShort"></p><a class="more" href="#about" data-zh="了解更多">More about the author</a></div>
     <div><h3 data-zh="数据来源">Built on</h3><p id="builtOn" style="font-size:15px;color:var(--muted)"></p></div>
@@ -1566,22 +1602,102 @@ function route() {
   const key = (location.hash || "#overview").slice(1).split("?")[0], want = PAGES[key] && !(key === "insights" && !(T.insights || []).length) ? key : "overview";
   document.querySelectorAll(".page").forEach(p => p.classList.remove("on")); $(PAGES[want]).classList.add("on");
   document.querySelectorAll("header.site .links a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + want));
+  if (want === "overview") requestAnimationFrame(drawOvMap);
   if (want === "map") { size(); const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (T.globe.intro !== false && !reduce && !ss?.getItem("patina-intro") && !intro.on && !location.hash.includes("?")) startIntro(); writeLink(); }
   scrollTo(0, 0);
 }
 addEventListener("hashchange", route);
+function sparkSvg(vals, w = 120, h = 22, col = C.data, fmtEnd) {
+  const v = vals.filter(d => d != null && isFinite(d)); if (v.length < 2) return "";
+  const lo = d3.min(v), hi = d3.max(v), y = d => h - 2 - (hi > lo ? (d - lo) / (hi - lo) : .5) * (h - 4);
+  const pts = v.map((d, i) => `${(i / (v.length - 1) * w).toFixed(1)},${y(d).toFixed(1)}`).join(" ");
+  return `<svg width="${w}" height="${h}" style="overflow:visible"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.2"/><circle cx="${w}" cy="${y(v.at(-1)).toFixed(1)}" r="2.2" fill="${C.accent}"/></svg>`;
+}
+function verdict() {
+  // every word here is computed from the data, never written in advance
+  const st = stats(S.mi), pv = S.mi - 12 >= S.win - 1 ? stats(S.mi - 12) : null, gold = asiaShare("gold").at(-1)?.v;
+  const d12 = pv ? st.share - pv.share : 0, via = st.via, hh = hhi(HH.cnImp.list(S.mi).map(d => d.kg));
+  const shift = d12 > .02 ? ["Rising", "上升"] : d12 < -.02 ? ["Falling", "下降"] : ["Stable", "持平"];
+  const role = via >= .4 ? ["Central", "核心"] : via >= .15 ? ["Material", "重要"] : ["Marginal", "边缘"];
+  const conc = hh >= 1800 ? ["High", "高"] : hh >= 1000 ? ["Moderate", "中等"] : ["Low", "低"];
+  const lead = d12 > .02 ? (via >= .25 ? ["Yes, and largely through Switzerland.", "是的，且主要经由瑞士。"] : ["Partly.", "部分是。"]) : d12 < -.02 ? ["No.", "否。"] : ["Not yet.", "尚未。"];
+  return { st, pv, gold, d12, via, hh, shift, role, conc, lead };
+}
 function drawOverview() {
-  const st = stats(S.mi), pv = S.mi - 12 >= S.win - 1 ? stats(S.mi - 12) : null, on = L(" on prior year", " 较上年");
+  const V = verdict(), st = V.st, pv = V.pv, on = L(" on prior year", " 较上年");
   setStat("o1", mv(st.gc) + `<small>${mu()}</small>`, pv ? chg(yoyRel(st.gc, pv.gc)) + on : "");
   setStat("o2", pct(st.share), pv ? pp(st.share - pv.share) + on : "");
   setStat("o3", mv(st.zaf) + `<small>${mu()}</small>`, pv ? chg(yoyRel(st.zaf, pv.zaf)) + on : "");
   setStat("o4", pct(st.via), pv ? pp(st.via - pv.via) + on : "");
-  $("ovKick").innerHTML = `<b>${T.brand}</b> · ${L(T.tagline, "经由瑞士的贵金属流向")} · ${L(T.edition, "第一期")} · ${L(`${S.win} months to ${fmtMi(S.mi)}`, `截至${fmtMi(S.mi)}的${S.win}个月`)}`;
+  const hist = d3.range(Math.max(11, S.mi - 23), S.mi + 1).map(i => stats(i));
+  $("o1s").innerHTML = sparkSvg(hist.map(d => d.gc)); $("o2s").innerHTML = sparkSvg(hist.map(d => d.share));
+  $("o3s").innerHTML = sparkSvg(hist.map(d => d.zaf)); $("o4s").innerHTML = sparkSvg(hist.map(d => d.via));
+  $("ovKick").innerHTML = `<b>${T.brand}</b> · ${L(T.edition, "第一期")} · ${L(`${S.win} months to ${fmtMi(S.mi)}`, `截至${fmtMi(S.mi)}的${S.win}个月`)}`;
+  // the answer, in one sentence
+  $("ovAnswer").innerHTML = L(`<span class="w">${V.lead[0]}</span> Platinum's share of Swiss exports going to Asia is <b>${pct(st.share)}</b>${pv ? ` (${pp(V.d12)} in a year)` : ""}, against <b>${pct(V.gold)}</b> for gold. <b>${pct(1 - V.via)}</b> of China's recorded platinum imports arrive without passing through Switzerland.`,
+    `<span class="w">${V.lead[1]}</span>瑞士铂金出口中流向亚洲的比例为 <b>${pct(st.share)}</b>${pv ? `（一年内${pp(V.d12)}）` : ""}，黄金为 <b>${pct(V.gold)}</b>。中国有记录的铂金进口中，<b>${pct(1 - V.via)}</b> 未经瑞士。`);
+  // three signals
+  const sa = asiaShare(S.metal).slice(-24).map(d => d.v), viaH = hist.map(d => d.via), hhH = d3.range(Math.max(11, S.mi - 23), S.mi + 1).map(i => hhi(HH.cnImp.list(i).map(d => d.kg)));
+  const sig = (l, v, sub, d, sp) => `<div class="sigc"><div class="l">${l}</div><div class="v">${v}<i>${sub}</i></div>${sp}<div class="d">${d}</div></div>`;
+  $("ovSignals").innerHTML =
+    sig(L("Eastward shift", "东移趋势"), L(...V.shift), pct(st.share), L(`Asia's share of Swiss platinum exports, ${pp(V.d12)} in twelve months; gold stands at ${pct(V.gold)}.`, `瑞士铂金出口中亚洲占比，十二个月内${pp(V.d12)}；黄金为 ${pct(V.gold)}。`), sparkSvg(sa, 110, 30)) +
+    sig(L("Switzerland's role for China", "瑞士对中国的作用"), L(...V.role), pct(V.via), L(`Share of China's platinum imports consigned from Switzerland${pv ? `, ${pp(V.via - pv.via)} in a year` : ""}.`, `中国铂金进口中自瑞士发货的比例${pv ? `，一年内${pp(V.via - pv.via)}` : ""}。`), sparkSvg(viaH, 110, 30)) +
+    sig(L("China's supply concentration", "中国供应集中度"), L(...V.conc), isFinite(V.hh) ? d3.format(",.0f")(V.hh) : "–", L("HHI of China's platinum import sources, 12-month rolling.", "中国铂金进口来源的HHI，12个月滚动。"), sparkSvg(hhH, 110, 30));
+  // charts
+  const series = [{ label: metalName(), color: C.ink, values: asiaShare(S.metal) }]; if (T.charts.goldBenchmark !== false) series.unshift({ label: L("Gold", "黄金"), color: C.gold, values: asiaShare("gold") });
+  lineChart("#ovEast", { series, w: 600, h: 230, m: { l: 40, r: 110, t: 12, b: 26 }, yMax: 1, yFmt: d => Math.round(d * 100) + "%", marker: parse(M[S.mi]) });
+  drawRouteMix();
+  drawMovers();
+  // events
   const ol = $("ovEvents"); ol.innerHTML = "";
-  D.events.slice().reverse().slice(0, 4).forEach(e => { const li = document.createElement("li"); li.innerHTML = `<div class="dt"></div><div class="tt"></div>`;
-    li.querySelector(".dt").textContent = fmtDay(parseDay(e.date)); li.querySelector(".tt").textContent = e.title; ol.appendChild(li); });
+  D.events.slice().reverse().slice(0, 4).forEach(e => { const li = document.createElement("li"); li.innerHTML = `<div class="dt"></div><div class="tt"></div><div class="dt" style="margin-top:3px"></div>`;
+    const d = li.querySelectorAll(".dt"); d[0].textContent = fmtDay(parseDay(e.date)); li.querySelector(".tt").textContent = e.title; d[1].textContent = [e.cat, e.status].filter(Boolean).join(" · "); ol.appendChild(li); });
+  // scope
+  $("ovScope").innerHTML = [[L("Metal", "金属"), L("Platinum, HS 7110.11 and 7110.19. Gold (HS 7108.12, 7108.13) only as the benchmark.", "铂金，HS 7110.11 与 7110.19。黄金（HS 7108.12、7108.13）仅作对照。")],
+    [L("Reporters", "申报方"), L("Switzerland (FOCBS, Swiss-Impex) and China (General Administration of Customs).", "瑞士（联邦海关与边境安全局 Swiss-Impex）与中国（海关总署）。")],
+    [L("Coverage", "覆盖范围"), L(`Monthly, ${fmtMi(0)} to ${fmtMi(N - 1)}; ${Object.keys(D.places).length} partner economies.`, `月度，${fmtMi(0)}至${fmtMi(N - 1)}；${Object.keys(D.places).length}个伙伴经济体。`)],
+    [L("Rules", "规则"), L("Net mass only, never value. Claims rest on 3- or 12-month windows, never a single month.", "仅按净重，不按金额。结论基于3或12个月窗口，绝不基于单月。")]]
+    .map(([b, t]) => `<div><b>${b}</b>${t}</div>`).join("");
+  drawOvMap();
 }
+function drawRouteMix() {
+  // how China's platinum arrives: shipped direct from producers, or consigned from Switzerland (12-month average per month)
+  const g = d3.select("#ovRoute"); g.selectAll("*").remove(); const w = 600, h = 230, m = { l: 40, r: 120, t: 12, b: 26 };
+  $("ovRouteT").textContent = L(`How China's platinum arrives · 12-month average, ${U().long[0]} per month`, `中国铂金的进口路径 · 12个月平均，每月${U().long[1]}`);
+  const cn = roll(chinaTotal(S.metal), 12), vi = roll(ser("CHN", "import", "CHE", S.metal), 12);
+  const rows = d3.range(11, N).map(i => ({ d: parse(M[i]), via: vi[i] / 12 / U().div, dir: (cn[i] - vi[i]) / 12 / U().div }));
+  const x = d3.scaleTime().domain(d3.extent(rows, d => d.d)).range([m.l, w - m.r]), y = d3.scaleLinear().domain([0, d3.max(rows, d => d.via + d.dir) * 1.08 || 1]).nice(4).range([h - m.b, m.t]);
+  g.append("g").selectAll("line").data(y.ticks(4)).join("line").attr("class", "gridline").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y).attr("y2", y);
+  g.append("g").selectAll("text").data(y.ticks(4)).join("text").attr("class", "tick-label").attr("x", m.l - 8).attr("y", d => y(d) + 3).attr("text-anchor", "end").text(d => d3.format(",.1f")(d));
+  g.append("g").selectAll("text").data(x.ticks(d3.timeYear.every(1))).join("text").attr("class", "tick-label").attr("x", x).attr("y", h - m.b + 15).attr("text-anchor", "middle").text(d3.timeFormat("%Y"));
+  g.append("path").datum(rows).attr("d", d3.area().x(d => x(d.d)).y0(y(0)).y1(d => y(d.dir)).curve(d3.curveMonotoneX)).attr("fill", rgba(C.direct, .55));
+  g.append("path").datum(rows).attr("d", d3.area().x(d => x(d.d)).y0(d => y(d.dir)).y1(d => y(d.dir + d.via)).curve(d3.curveMonotoneX)).attr("fill", rgba(C.accent, .55));
+  g.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", C.ink).attr("stroke-width", .8);
+  const l = rows.at(-1);
+  g.append("text").attr("class", "line-label").attr("x", w - m.r + 8).attr("y", y(l.dir / 2) + 4).attr("fill", C.direct).text(L("Direct", "直达"));
+  g.append("text").attr("class", "line-label").attr("x", w - m.r + 8).attr("y", Math.min(y(l.dir / 2) - 14, y(l.dir + l.via / 2) + 4)).attr("fill", C.accent).text(L("Via Switzerland", "经由瑞士"));
+  const mx = x(parse(M[S.mi])); g.append("line").attr("x1", mx).attr("x2", mx).attr("y1", m.t).attr("y2", h - m.b).attr("stroke", C.accent).attr("opacity", .7);
+}
+function drawMovers() {
+  $("ovMoversT").textContent = L(`Largest movers · ${S.win} months to ${fmtMi(S.mi)} against a year earlier`, `变化最大的通道 · 截至${fmtMi(S.mi)}的${S.win}个月对比上年同期`);
+  if (S.mi - 12 < S.win - 1) { $("ovMovers").innerHTML = ""; return; }
+  const A = new Map(corridors(S.mi - 12).map(r => [r.o + r.d + r.kind, r])), B = corridors(S.mi);
+  const keys = new Set([...A.keys(), ...B.map(r => r.o + r.d + r.kind)]), bm = new Map(B.map(r => [r.o + r.d + r.kind, r]));
+  const rows = [...keys].map(k => { const a = A.get(k), b = bm.get(k), r = a || b; return { r, a: a?.kg || 0, b: b?.kg || 0, d: (b?.kg || 0) - (a?.kg || 0) }; });
+  const up = rows.filter(d => d.d > 0).sort((p, q) => q.d - p.d).slice(0, 4), dn = rows.filter(d => d.d < 0).sort((p, q) => p.d - q.d).slice(0, 4), mx = d3.max([...up, ...dn], d => Math.abs(d.d)) || 1;
+  $("ovMovers").innerHTML = `<tr><th>${L("Corridor", "通道")}</th><th class="r">${L("Year earlier", "上年")}</th><th class="r">${L("Now", "当前")}</th><th class="r">${L("Change", "变化")}</th><th style="width:150px"></th></tr>` +
+    [...up, ...dn].map(d => `<tr><td>${name(d.r.o)} → ${name(d.r.d)} <span style="color:var(--muted);font-size:11.5px">${d.r.kind === "direct" ? L("direct", "直达") : L("via CH", "经瑞士")}</span></td><td class="r num">${mv(d.a)}</td><td class="r num">${mv(d.b)}</td>
+      <td class="r num ${d.d < 0 ? "neg" : ""}">${d.d > 0 ? "+" : "−"}${mv(Math.abs(d.d))}</td><td><svg width="150" height="10"><line x1="75" x2="75" y1="0" y2="10" stroke="${C.faint}"/><rect x="${d.d < 0 ? 75 - 73 * Math.abs(d.d) / mx : 75}" y="2" width="${73 * Math.abs(d.d) / mx}" height="6" fill="${d.d < 0 ? C.neg : C.data}"/></svg></td></tr>`).join("");
+}
+function drawOvMap() {
+  const c = $("ovMap"); if (!c || !c.clientWidth) return;
+  const q = Math.min(devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * q), h = Math.round(c.clientHeight * q);
+  const img = mapImage(w, h, [[10 * q, 10 * q], [w - 10 * q, h - 10 * q]], { u: 1, lon: PLAN_LON, lat: 0, k: 1, px: 0, py: 0 }, 1.6, { ui: q * .85, fill: true });
+  c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0);
+  $("ovMapCap").textContent = L(`${metalName()} corridors · ${S.win} months to ${fmtMi(S.mi)} · colour: ${L(...METRICS[S.metric])}`, `${metalName()}通道 · 截至${fmtMi(S.mi)}的${S.win}个月 · 国家按${L(...METRICS[S.metric])}着色`);
+}
+let ovT = null; addEventListener("resize", () => { clearTimeout(ovT); ovT = setTimeout(() => { if ($("pg-overview").classList.contains("on")) drawOvMap(); }, 200); });
 
 // ---------- go ----------
 function refresh() { loadRoutes(); drawCharts(); if (S.focus) select(S.focus, false); $("cite").textContent = citeText(); writeLink(); }
