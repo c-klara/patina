@@ -32,6 +32,10 @@ with sync_playwright() as p:
     assert page.inner_text("#monTitle") == "China"
     lit = page.evaluate("(() => { const c = document.getElementById('globe'), x = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < x.length; i += 4) if (x[i]) n++; return n; })()")
     assert lit > 10000, "map did not draw"
+    assert page.locator("#metricSel option").count() == 5, "colour measures missing"
+    page.click("#zIn")
+    page.wait_for_timeout(700)
+    assert "2.0×" in page.inner_text("#pos"), "zoom control did not zoom"
     browser.close()
     if errors:
         sys.exit("Browser errors:\n" + "\n".join(errors))

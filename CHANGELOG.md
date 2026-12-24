@@ -8,6 +8,7 @@
 - Units in tonnes, kilograms or thousand troy ounces; English and Chinese.
 - Exports: LinkedIn and Story images, a 20-second video, a one-page PDF brief.
 - Links to any view of the map.
+- Map: countries shaded by a chosen measure with a legend; zoom to 60× with sharp borders at every level; hover any country for its figures; click to frame it; zoom buttons and keyboard (+, −, 0).
 - Tests for the pipeline and data, and a browser test on every change.
 
 ### Fixed before release

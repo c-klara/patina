@@ -23,6 +23,8 @@ Everything you are likely to change lives in **`web/theme.js`**. Edit a value, s
 | Setting | What it does |
 |---|---|
 | `globe.startView` | Where the map settles: `"plan"` (flat) or `"globe"` |
+| `globe.mapStyle` | `"countries"` (shaded by a measure, sharp borders, like a macro map) or `"dotted"` |
+| `globe.choropleth` | What colours the countries at first: `trade`, `exp`, `imp`, `yoy` or `cn` |
 | `globe.intro` | The four-second opening: globe over southern Africa, turn to Switzerland, unfold into the map. Plays once per visit; skipped automatically for visitors who ask their device for reduced motion |
 | `globe.dotSpacingPx` | Density of the dotted world |
 | `globe.flowSpeed`, `globe.flowDensity` | 1–10: speed and density of metal travelling along the ribbons |

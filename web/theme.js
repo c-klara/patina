@@ -70,6 +70,8 @@ window.CORRIDORS_THEME = {
   /* ---- Map behaviour ------------------------------------------------------- */
   globe: {
     startView: "plan",                    // where the map settles: "plan" (flat) or "globe"
+    mapStyle: "countries",                // "countries" (shaded by a measure, sharp borders) or "dotted"
+    choropleth: "trade",                  // what colours the countries: trade · exp · imp · yoy · cn
     intro: true,                          // the four-second globe-unfolds-into-map opening; once per visit
     startLon: 25, startLat: -18,          // where the intro globe begins (southern Africa)
     autoRotateDegPerSec: 1.6,             // globe view only; 0 to switch off
